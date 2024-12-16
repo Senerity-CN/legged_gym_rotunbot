@@ -3,35 +3,35 @@
      Commit Version: 1.6.0-1-g15f4949  Build Version: 1.6.7594.29634
      For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
 <robot
-  name="ball">
+  name="Rotunbot">
   <link
     name="base_link">
     <inertial>
       <origin
-        xyz="0.0037683 0.023787 -0.0082655"
+        xyz="0.0039485 0.064905 -0.0015787"
         rpy="0 0 0" />
       <mass
-        value="13.521" />
+        value="39.662" />
       <inertia
-        ixx="0.11723"
-        ixy="2.1927E-05"
-        ixz="-3.6693E-05"
-        iyy="0.098929"
-        iyz="0.00048745"
-        izz="0.10476" />
+        ixx="0.42848"
+        ixy="0.0005267"
+        ixz="-2.2994E-05"
+        iyy="0.49779"
+        iyz="0.0012028"
+        izz="0.40253" />
     </inertial>
     <visual>
       <origin
         xyz="0 0 0"
-        rpy="0 0 0" />
+        rpy="-1.571 0 0" />
       <geometry>
         <mesh
-          filename="package://Rotunbot/meshes/base_link.STL" />
+          filename="../meshes/base_link.STL" />
       </geometry>
       <material
         name="">
         <color
-          rgba="0.79216 0.81961 0.93333 1" />
+          rgba="0.75294 0.75294 0.75294 1" />
       </material>
     </visual>
     <collision>
@@ -47,30 +47,30 @@
     name="link1">
     <inertial>
       <origin
-        xyz="-0.0013958 -0.00011348 -0.00064553"
+        xyz="-0.00091654 -0.00015016 -0.00085687"
         rpy="0 0 0" />
       <mass
-        value="9.8965" />
+        value="20.212" />
       <inertia
-        ixx="0.90515"
-        ixy="-3.2487E-06"
-        ixz="9.3421E-07"
-        iyy="0.61757"
-        iyz="0.00033978"
-        izz="0.61944" />
+        ixx="1.1526"
+        ixy="-8.7927E-06"
+        ixz="2.2539E-06"
+        iyy="0.74053"
+        iyz="0.00091772"
+        izz="0.74558" />
     </inertial>
     <visual>
       <origin
         xyz="0 0 0"
-        rpy="0 0 0" />
+        rpy="-1.571 0 0" />
       <geometry>
         <mesh
-          filename="package://Rotunbot/meshes/link1.STL" />
+          filename="../meshes/link1.STL" />
       </geometry>
       <material
         name="">
         <color
-          rgba="0.79216 0.81961 0.93333 1" />
+          rgba="0.75294 0.75294 0.75294 1" />
       </material>
     </visual>
     <collision>
@@ -92,40 +92,40 @@
       link="base_link" />
     <child
       link="link1" />
+    <!-- <limit
+      effort="50"
+      velocity="10" /> -->
     <axis
       xyz="1 0 0" />
-    <limit
-      effort="12"
-      velocity="10" />
   </joint>
   <link
     name="link2">
     <inertial>
       <origin
-        xyz="-0.00061655 -0.00964 -0.25497"
+        xyz="0.00037629 -0.0057845 -0.27664"
         rpy="0 0 0" />
       <mass
-        value="6.6648" />
+        value="53.08" />
       <inertia
-        ixx="0.056287"
-        ixy="1.0364E-05"
-        ixz="-5.1516E-06"
-        iyy="0.026608"
-        iyz="6.2124E-06"
-        izz="0.068819" />
+        ixx="0.47681"
+        ixy="2.4219E-05"
+        ixz="-4.5624E-05"
+        iyy="0.19784"
+        iyz="4.2923E-06"
+        izz="0.59029" />
     </inertial>
     <visual>
       <origin
         xyz="0 0 0"
-        rpy="0 0 0" />
+        rpy="-1.571 0 0" />
       <geometry>
         <mesh
-          filename="package://Rotunbot/meshes/link2.STL" />
+          filename="../meshes/link2.STL" />
       </geometry>
       <material
         name="">
         <color
-          rgba="0.79216 0.81961 0.93333 1" />
+          rgba="0.75294 0.75294 0.75294 1" />
       </material>
     </visual>
     <collision>
@@ -148,11 +148,11 @@
     <child
       link="link2" />
     <axis
-      xyz="0 1 -0.00011905" />
+      xyz="0 1 0" />
     <limit
       lower="-0.5236"
       upper="0.5236"
-      effort="12"
-      velocity="10" />
+      effort="500"
+      velocity="50" />
   </joint>
 </robot>
