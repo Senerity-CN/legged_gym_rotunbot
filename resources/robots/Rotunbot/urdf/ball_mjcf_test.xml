@@ -1,0 +1,76 @@
+<mujoco model="RotunbotTest">
+  <compiler angle="radian" coordinate="local" meshdir="../meshes"/>
+  
+  <option timestep="0.002"/>
+  
+  <asset>
+    <mesh name="base_link" file="base_link.STL"/>
+    <mesh name="link1" file="link1.STL"/>
+    <mesh name="link2" file="link2.STL"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="1000" height="1000"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0"/>
+  </asset>
+  
+  <worldbody>
+    <light name="light1" pos="0 0 10" dir="0 0 -1" directional="true"/>
+    <geom name="floor" size="0 5 0.125" type="plane" material="groundplane" friction="1.0 0.005 0.0001"/>
+    
+    <!-- 简化的球形机器人 -->
+    <body name="base_link" pos="0 0 0.4">
+      <!-- 基体惯性参数 -->
+      <inertial pos="0 0 0" mass="30.225" 
+               diaginertia="1.1395 1.3014 1.8027"/>
+      
+      <!-- 球形外壳 -->
+      <body name="link1" pos="0 0 0">
+        <!-- 外壳惯性参数 -->
+        <inertial pos="0 0 0" mass="27.834" 
+                 diaginertia="2.3603 1.8803 2.3606"/>
+        
+        <!-- 外壳视觉模型 -->
+        <geom name="link1_visual" type="mesh" mesh="link1" rgba="0.8 0.2 0.2 0.8"/>
+        
+        <!-- 外壳碰撞体 (透明显示) -->
+        <geom name="link1_collision" type="sphere" size="0.4" rgba="0.8 0.2 0.2 0" friction="1.0"/>
+        
+        <!-- 绕y轴连续旋转关节 - 实现转向功能 -->
+        <joint name="joint1" type="hinge" axis="0 1 0"/>
+      </body>
+      
+      <!-- 内部单摆 - 控制前进/后退 -->
+      <body name="link2" pos="0 0 0">
+        <!-- 单摆惯性参数 -->
+        <inertial pos="0 0 -0.27" mass="82.8" 
+                 diaginertia="6.9568 7.9816 1.7644"/>
+        
+        <!-- 单摆视觉模型 -->
+        <geom name="link2_visual" type="mesh" mesh="link2" rgba="0.2 0.8 0.2 0.8"/>
+        
+        <!-- 单摆碰撞体 (透明显示) -->
+        <geom name="link2_collision" type="cylinder" size="0.02 0.005" rgba="0.2 0.8 0.2 0"/>
+        
+        <!-- 绕-x轴有限旋转关节 - 实现前进/后退功能 -->
+        <joint name="joint2" type="hinge" axis="-1 0 0" range="-0.5236 0.5236"/>
+      </body>
+    </body>
+  </worldbody>
+  
+  <actuator>
+    <!-- 关节1电机 - 控制转向 -->
+    <motor name="joint1_motor" joint="joint1" gear="20" ctrllimited="true" ctrlrange="-50 50"/>
+    
+    <!-- 关节2电机 - 控制前进/后退 -->
+    <motor name="joint2_motor" joint="joint2" gear="15" ctrllimited="true" ctrlrange="-500 500"/>
+  </actuator>
+  
+  <sensor>
+    <jointpos name="joint1_pos" joint="joint1"/>
+    <jointpos name="joint2_pos" joint="joint2"/>
+    <jointvel name="joint1_vel" joint="joint1"/>
+    <jointvel name="joint2_vel" joint="joint2"/>
+    <framequat name="link1_orientation" objtype="body" objname="link1"/>
+    <framelinvel name="link1_lin_vel" objtype="body" objname="link1"/>
+    <frameangvel name="link1_ang_vel" objtype="body" objname="link1"/>
+    <framepos name="link1_pos" objtype="body" objname="link1"/>
+  </sensor>
+</mujoco>

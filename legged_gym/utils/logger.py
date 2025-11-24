@@ -72,16 +72,22 @@ class Logger:
         log= self.state_log
         # plot joint targets and measured positions
         a = axs[1, 0]
-        if log["dof_pos"]: a.plot(time, log["dof_pos"], label='measured')
-        if log["dof_pos_target"]: a.plot(time, log["dof_pos_target"], label='target')
-        a.set(xlabel='time [s]', ylabel='Position [rad]', title='DOF Position')
-        a.legend()
-        # plot joint velocity
-        a = axs[1, 1]
         if log["dof_vel"]: a.plot(time, log["dof_vel"], label='measured')
         if log["dof_vel_target"]: a.plot(time, log["dof_vel_target"], label='target')
-        a.set(xlabel='time [s]', ylabel='Velocity [rad/s]', title='Joint Velocity')
+        a.set(xlabel='time [s]', ylabel='dof_vel [rad]', title='dof_vel')
         a.legend()
+
+        a = axs[1, 1]
+        if log["dof_pos_1"]: a.plot(time, log["dof_pos_1"], label='measured')
+        if log["dof_pos_target_1"]: a.plot(time, log["dof_pos_target_1"], label='target')
+        a.set(xlabel='time [s]', ylabel='Position [m/s]', title='DOF Position')
+        a.legend()
+        # # plot joint velocity
+        # a = axs[1, 1]
+        # if log["dof_vel"]: a.plot(time, log["dof_vel"], label='measured')
+        # if log["dof_vel_target"]: a.plot(time, log["dof_vel_target"], label='target')
+        # a.set(xlabel='time [s]', ylabel='Velocity [rad/s]', title='Joint Velocity')
+        # a.legend()
         # plot base vel x
         a = axs[0, 0]
         if log["base_vel_x"]: a.plot(time, log["base_vel_x"], label='measured')
@@ -105,18 +111,15 @@ class Logger:
         if log["base_vel_z"]: a.plot(time, log["base_vel_z"], label='measured')
         a.set(xlabel='time [s]', ylabel='base lin vel [m/s]', title='Base velocity z')
         a.legend()
-        # plot contact forces
+        # plot dof_vel
         a = axs[2, 0]
-        if log["contact_forces_z"]:
-            forces = np.array(log["contact_forces_z"])
-            for i in range(forces.shape[1]):
-                a.plot(time, forces[:, i], label=f'force {i}')
-        a.set(xlabel='time [s]', ylabel='Forces z [N]', title='Vertical Contact forces')
+        if log["dof_vel"]: a.plot(time, log["dof_vel"], label='measured')
+        a.set(xlabel='time [s]', ylabel='dof_vel [m/s]', title='dof_vel')
         a.legend()
-        # plot torque/vel curves
+        # plot trajectory
         a = axs[2, 1]
-        if log["dof_vel"]!=[] and log["dof_torque"]!=[]: a.plot(log["dof_vel"], log["dof_torque"], 'x', label='measured')
-        a.set(xlabel='Joint vel [rad/s]', ylabel='Joint Torque [Nm]', title='Torque/velocity curves')
+        if log["position_x"]!=[] and log["position_y"]!=[]: a.plot(log["position_x"], log["position_y"], '-', linewidth=0.5, label='measured')
+        a.set(xlabel='x [m]', ylabel='y [m]', title='Trajectory')
         a.legend()
         # plot torques
         a = axs[2, 2]

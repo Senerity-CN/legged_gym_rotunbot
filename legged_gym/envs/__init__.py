@@ -40,6 +40,10 @@ from .cassie.cassie_config import CassieRoughCfg, CassieRoughCfgPPO
 from .a1.a1_config import A1RoughCfg, A1RoughCfgPPO
 from .rotunbot.rotunbot import Rotunbot
 from .rotunbot.rotunbot_config import  RotunbotRoughCfg, RotunbotRoughCfgPPO
+from .rotunbot.vel_tracking.rotunbot_vel import RotunbotVel
+from .rotunbot.vel_tracking.rotunbot_vel_config import  RotunbotVelCfg, RotunbotVelCfgPPO
+from .rotunbot.traj_tracking.rotunbot_traj import RotunbotTraj
+from .rotunbot.traj_tracking.rotunbot_traj_config import  RotunbotTrajCfg, RotunbotTrajCfgPPO
 
 import os
 
@@ -51,4 +55,6 @@ task_registry.register( "anymal_b", Anymal, AnymalBRoughCfg(), AnymalBRoughCfgPP
 task_registry.register( "a1", LeggedRobot, A1RoughCfg(), A1RoughCfgPPO() )
 task_registry.register( "cassie", Cassie, CassieRoughCfg(), CassieRoughCfgPPO() )
 task_registry.register( "rotunbot", Rotunbot, RotunbotRoughCfg(), RotunbotRoughCfgPPO() )
+task_registry.register( "rotunbot_vel", RotunbotVel, RotunbotVelCfg(), RotunbotVelCfgPPO() )
+task_registry.register( "rotunbot_traj", RotunbotTraj, RotunbotTrajCfg(), RotunbotTrajCfgPPO() )
 

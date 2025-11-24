@@ -8,17 +8,17 @@
     name="base_link">
     <inertial>
       <origin
-        xyz="0.0039485 0.064905 -0.0015787"
+        xyz="-0.0821 0.002235 0.002452"
         rpy="0 0 0" />
       <mass
-        value="39.662" />
+        value="30.225" />
       <inertia
-        ixx="0.42848"
-        ixy="0.0005267"
-        ixz="-2.2994E-05"
-        iyy="0.49779"
-        iyz="0.0012028"
-        izz="0.40253" />
+        ixx="1.1395"
+        ixy="0.002423"
+        ixz="0.002018"
+        iyy="1.3014"
+        iyz="0.003856"
+        izz="1.8027" />
     </inertial>
     <visual>
       <origin
@@ -47,17 +47,17 @@
     name="link1">
     <inertial>
       <origin
-        xyz="-0.00091654 -0.00015016 -0.00085687"
+        xyz="0.000176 -0.000666 -0.001"
         rpy="0 0 0" />
       <mass
-        value="20.212" />
+        value="27.834" />
       <inertia
-        ixx="1.1526"
-        ixy="-8.7927E-06"
-        ixz="2.2539E-06"
-        iyy="0.74053"
-        iyz="0.00091772"
-        izz="0.74558" />
+        ixx="2.3603"
+        ixy="0.000592"
+        ixz="4.36E-05"
+        iyy="1.8803"
+        iyz="0.000106"
+        izz="2.3606" />
     </inertial>
     <visual>
       <origin
@@ -87,32 +87,34 @@
     type="continuous">
     <origin
       xyz="0 0 0"
-      rpy="0 0 0" />
+      rpy="0 0.00011905 0" />
     <parent
       link="base_link" />
     <child
       link="link1" />
-    <!-- <limit
-      effort="50"
-      velocity="10" /> -->
     <axis
-      xyz="1 0 0" />
+      xyz="0 1 0" />
+    <limit
+      lower="-0.5236"
+      upper="0.5236"
+      effort="50"
+      velocity="10" />
   </joint>
   <link
     name="link2">
     <inertial>
       <origin
-        xyz="0.00037629 -0.0057845 -0.27664"
+        xyz="0.004257 0.000289 -0.270243"
         rpy="0 0 0" />
       <mass
-        value="53.08" />
+        value="82.8" />
       <inertia
-        ixx="0.47681"
-        ixy="2.4219E-05"
-        ixz="-4.5624E-05"
-        iyy="0.19784"
-        iyz="4.2923E-06"
-        izz="0.59029" />
+        ixx="6.9568"
+        ixy="0.004242"
+        ixz="-0.005461"
+        iyy="7.9816"
+        iyz="-0.000712"
+        izz="1.7644" />
     </inertial>
     <visual>
       <origin
@@ -148,7 +150,7 @@
     <child
       link="link2" />
     <axis
-      xyz="0 1 0" />
+      xyz="-1 0 0" />
     <limit
       lower="-0.5236"
       upper="0.5236"

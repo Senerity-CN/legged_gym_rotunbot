@@ -1,0 +1,98 @@
+<mujoco model="Rotunbot">
+  <compiler angle="radian" coordinate="local" meshdir="../meshes"/>
+  
+  <option timestep="0.002">
+    <flag energy="enable" contact="enable"/>
+  </option>
+  
+  <asset>
+    <mesh name="base_link" file="base_link.STL"/>
+    <mesh name="link1" file="link1.STL"/>
+    <mesh name="link2" file="link2.STL"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="1000" height="1000"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0"/>
+    <material name="link1_mat" rgba="0.8 0.8 0.8 1"/>
+    <material name="link2_mat" rgba="0.2 0.8 0.2 1"/>
+  </asset>
+  
+  <default>
+    <geom friction="1.0 0.005 0.0001"/>
+    <joint damping="0.1"/>
+  </default>
+  
+  <worldbody>
+    <light name="light1" pos="0 0 10" dir="0 0 -1" directional="true"/>
+    <geom name="floor" size="0 5 0.125" type="plane" material="groundplane" friction="1.0 0.005 0.0001"/>
+    
+    <!-- 球形机器人基体 -->
+    <body name="base_link" pos="0 0 0.4">
+      <!-- 基体惯性参数 -->
+      <inertial pos="-0.0821 0.002235 0.002452" mass="30.225" 
+               diaginertia="1.1395 1.3014 1.8027"/>
+      
+      <!-- 球形外壳 (link1) - 主要滚动部件 -->
+      <body name="link1" pos="0 0 0">
+        <!-- 外壳惯性参数 -->
+        <inertial pos="0.000176 -0.000666 -0.001" mass="27.834" 
+                 diaginertia="2.3603 1.8803 2.3606"/>
+        
+        <!-- 外壳视觉模型 -->
+        <geom name="link1_visual" type="mesh" mesh="link1" material="link1_mat" contype="0" conaffinity="0"/>
+        
+        <!-- 外壳碰撞体 - 确保球形机器人可以正确滚动 (透明显示) -->
+        <geom name="link1_collision" type="sphere" size="0.4" rgba="0.8 0.2 0.2 0" friction="1.0 0.005 0.0001"/>
+        
+        <!-- 绕y轴连续旋转关节 - 实现转向功能 -->
+        <joint name="joint1" type="hinge" axis="0 1 0"/>
+      </body>
+      
+      <!-- 内部单摆 (link2) - 控制前进/后退 -->
+      <body name="link2" pos="0 0 0">
+        <!-- 单摆惯性参数 -->
+        <inertial pos="0.004257 0.000289 -0.270243" mass="82.8" 
+                 diaginertia="6.9568 7.9816 1.7644"/>
+        
+        <!-- 单摆视觉模型 -->
+        <geom name="link2_visual" type="mesh" mesh="link2" material="link2_mat" contype="0" conaffinity="0"/>
+        
+        <!-- 单摆碰撞体 (透明显示) -->
+        <geom name="link2_collision" type="cylinder" size="0.02 0.005" rgba="0.2 0.8 0.2 0"/>
+        
+        <!-- 绕-x轴有限旋转关节 - 实现前进/后退功能 -->
+        <joint name="joint2" type="hinge" axis="-1 0 0" range="-0.5236 0.5236"/>
+      </body>
+    </body>
+  </worldbody>
+  
+  <actuator>
+    <!-- 关节1电机 - 连续旋转关节，控制转向 -->
+    <motor name="joint1_motor" joint="joint1" gear="20" ctrllimited="true" ctrlrange="-50 50"/>
+    
+    <!-- 关节2电机 - 有限旋转关节，控制前进/后退 -->
+    <motor name="joint2_motor" joint="joint2" gear="15" ctrllimited="true" ctrlrange="-500 500"/>
+  </actuator>
+  
+  <sensor>
+    <!-- 关节位置传感器 -->
+    <jointpos name="joint1_pos" joint="joint1"/>
+    <jointpos name="joint2_pos" joint="joint2"/>
+    
+    <!-- 关节速度传感器 -->
+    <jointvel name="joint1_vel" joint="joint1"/>
+    <jointvel name="joint2_vel" joint="joint2"/>
+    
+    <!-- 关节力矩传感器 -->
+    <actuatorfrc name="joint1_torque" actuator="joint1_motor"/>
+    <actuatorfrc name="joint2_torque" actuator="joint2_motor"/>
+    
+    <!-- 外壳姿态传感器 -->
+    <framequat name="link1_orientation" objtype="body" objname="link1"/>
+    
+    <!-- 外壳线速度和角速度 -->
+    <framelinvel name="link1_lin_vel" objtype="body" objname="link1"/>
+    <frameangvel name="link1_ang_vel" objtype="body" objname="link1"/>
+    
+    <!-- 外壳位置 -->
+    <framepos name="link1_pos" objtype="body" objname="link1"/>
+  </sensor>
+</mujoco>
